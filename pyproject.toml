@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cdp-batch-mcp"
+version = "0.1.0"
+description = "Zero-dependency, safety-first Chrome DevTools Protocol (CDP) batching and compact delta-snapshot MCP server."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Kamer96" }]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "cdp",
+    "chrome-devtools-protocol",
+    "browser-automation",
+    "ai-agents",
+    "websocket",
+    "zero-dependency",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+cdp-batch-mcp = "cdp_batch_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Kamer96/cdp-batch-mcp"
+Repository = "https://github.com/Kamer96/cdp-batch-mcp"
+Issues = "https://github.com/Kamer96/cdp-batch-mcp/issues"
+Changelog = "https://github.com/Kamer96/cdp-batch-mcp/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/Kamer96/cdp-batch-mcp#readme"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cdp_batch_mcp"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

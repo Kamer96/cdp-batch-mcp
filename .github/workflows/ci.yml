@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install package with development tools
+        run: python -m pip install ".[dev]"
+      - name: Lint
+        run: ruff check src tests
+      - name: Test
+        run: pytest -q
+      - name: Smoke-test installed CLI entry points
+        env:
+          CDP_BATCH_STATE_DIR: ${{ runner.temp }}/cdp-batch-mcp
+        run: |
+          cdp-batch-mcp version
+          cdp-batch-mcp setup claude-code
+          cdp-batch-mcp setup codex
+          cdp-batch-mcp safety-check https://docs.python.org/3/ --json
+          cdp-batch-mcp benchmark --steps 10 --runs 1 --json

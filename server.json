@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Kamer96/cdp-batch-mcp",
+  "description": "Zero-dependency, safety-first CDP batching & compact delta-snapshot MCP server for browsers.",
+  "repository": {
+    "url": "https://github.com/Kamer96/cdp-batch-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "cdp-batch-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CDP_BATCH_HOST",
+          "description": "Loopback hostname for the Chrome DevTools Protocol endpoint.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "127.0.0.1"
+        },
+        {
+          "name": "CDP_BATCH_PORT",
+          "description": "TCP port for the Chrome DevTools Protocol endpoint.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "9222"
+        },
+        {
+          "name": "CDP_BATCH_STATE_DIR",
+          "description": "Directory for persisted parameterized JSON macros (default: ~/.cdp-batch-mcp).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

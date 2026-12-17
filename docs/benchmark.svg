@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 492" width="880" height="492" role="img" aria-label="cdp-batch-mcp local loopback benchmark">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101c2e"/>
+      <stop offset="100%" stop-color="#0b1422"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #eef4fb; }
+      .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #9ab0cc; }
+      .kpi-lbl { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #9ab0cc; letter-spacing: 0.6px; }
+      .kpi-val { font: 700 24px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #4bdfc0; }
+      .kpi-sub { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #c8d8ec; }
+      .sec-lbl { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #eef4fb; }
+      .bar-lbl { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #c8d8ec; }
+      .val-lbl { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #eef4fb; }
+      .foot { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7f97b7; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="880" height="492" rx="14" fill="url(#bgGrad)" stroke="#1f3352" stroke-width="1.5"/>
+
+  <text x="28" y="36" class="title">cdp-batch-mcp — Reproducible Local Loopback Benchmark</text>
+  <text x="28" y="56" class="sub">25-step form workflow (40 DOM nodes) · Loopback RFC 6455 WS + CDP · Median of 3 runs</text>
+
+  <!-- Legend (dedicated horizontal row below subtitle) -->
+  <rect x="28" y="70" width="12" height="12" rx="3" fill="#ffa571"/>
+  <text x="46" y="80" class="sub">Step-by-step + full snapshot</text>
+  <rect x="260" y="70" width="12" height="12" rx="3" fill="#4bdfc0"/>
+  <text x="278" y="80" class="sub">Single-socket CDP batch + compact delta</text>
+
+  <!-- 3 KPI Cards -->
+  <rect x="28" y="100" width="262" height="84" rx="10" fill="#15253d" stroke="#223a5e" stroke-width="1"/>
+  <text x="44" y="122" class="kpi-lbl">WALL-CLOCK SPEEDUP</text>
+  <text x="44" y="152" class="kpi-val">4.37x faster</text>
+  <text x="44" y="172" class="kpi-sub">0.45 ms/step · 2,206 act/s</text>
+
+  <rect x="309" y="100" width="262" height="84" rx="10" fill="#15253d" stroke="#223a5e" stroke-width="1"/>
+  <text x="325" y="122" class="kpi-lbl">CONTEXT PAYLOAD SAVED</text>
+  <text x="325" y="152" class="kpi-val">-94.7%</text>
+  <text x="325" y="172" class="kpi-sub">2,252 vs 42,774 est. tokens</text>
+
+  <rect x="590" y="100" width="262" height="84" rx="10" fill="#15253d" stroke="#223a5e" stroke-width="1"/>
+  <text x="606" y="122" class="kpi-lbl">WS HANDSHAKES &amp; CDP RTs</text>
+  <text x="606" y="152" class="kpi-val">1 vs 25 WS</text>
+  <text x="606" y="172" class="kpi-sub">29 vs 51 CDP round-trips</text>
+
+  <!-- Bar Panel -->
+  <rect x="28" y="200" width="824" height="248" rx="10" fill="#132136" stroke="#1f3352" stroke-width="1"/>
+
+  <!-- Section 1: Latency -->
+  <text x="46" y="226" class="sec-lbl">1. Total Wall-Clock Latency (lower is better)</text>
+  <text x="46" y="248" class="bar-lbl">Step-by-step</text>
+  <rect x="158" y="236" width="430.0" height="16" rx="4" fill="#ffa571"/>
+  <text x="596.0" y="248" class="val-lbl">49.55 ms (1.98 ms/step)</text>
+
+  <text x="46" y="272" class="bar-lbl">Batched CDP</text>
+  <rect x="158" y="260" width="98.4" height="16" rx="4" fill="#4bdfc0"/>
+  <text x="264.4" y="272" class="val-lbl">11.33 ms (0.45 ms/step)</text>
+
+  <!-- Section 2: Serialized Context Bytes -->
+  <text x="46" y="308" class="sec-lbl">2. Serialized Snapshot Context Returned to Agent (lower is better)</text>
+  <text x="46" y="330" class="bar-lbl">25 full snaps</text>
+  <rect x="158" y="318" width="430.0" height="16" rx="4" fill="#ffa571"/>
+  <text x="596.0" y="330" class="val-lbl">167.1 KB (~42,774 tok)</text>
+
+  <text x="46" y="354" class="bar-lbl">Base + Delta</text>
+  <rect x="158" y="342" width="22.6" height="16" rx="4" fill="#4bdfc0"/>
+  <text x="188.6" y="354" class="val-lbl">8.8 KB (delta: 2.3 KB · ~594 tok)</text>
+
+  <!-- Section 3: Protocol Round-Trips -->
+  <text x="46" y="390" class="sec-lbl">3. Total Protocol Trips: WS Handshakes + CDP Commands (lower is better)</text>
+  <text x="46" y="412" class="bar-lbl">Step-by-step</text>
+  <rect x="158" y="400" width="430.0" height="16" rx="4" fill="#ffa571"/>
+  <text x="596.0" y="412" class="val-lbl">76 total (25 WS + 51 CDP)</text>
+
+  <text x="46" y="436" class="bar-lbl">Batched CDP</text>
+  <rect x="158" y="424" width="169.7" height="16" rx="4" fill="#4bdfc0"/>
+  <text x="335.7" y="436" class="val-lbl">30 total (1 WS + 29 CDP)</text>
+
+  <!-- Footer -->
+  <text x="28" y="472" class="foot">Reproduce offline in &lt;2s: cdp-batch-mcp benchmark --svg docs/benchmark.svg  |  Python 3.14.7 (Windows) · 0 runtime deps</text>
+</svg>
