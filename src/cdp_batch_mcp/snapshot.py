@@ -161,6 +161,11 @@ class DeltaSnapshot:
             "total_elements": self.total_elements,
         }
         if self.is_delta:
+            payload["summary"] = {
+                "added": len(self.added),
+                "changed": len(self.changed),
+                "removed": len(self.removed),
+            }
             payload["added"] = list(self.added)
             payload["changed"] = list(self.changed)
             payload["removed"] = list(self.removed)
