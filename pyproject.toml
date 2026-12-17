@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cdp-batch-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Zero-dependency, safety-first Chrome DevTools Protocol (CDP) batching and compact delta-snapshot MCP server."
 readme = "README.md"
 license = "MIT"

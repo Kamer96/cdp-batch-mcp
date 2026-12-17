@@ -1,17 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Kamer96/cdp-batch-mcp",
+  "title": "CDP Batch MCP",
   "description": "Zero-dependency, safety-first CDP batching & compact delta-snapshot MCP server for browsers.",
   "repository": {
     "url": "https://github.com/Kamer96/cdp-batch-mcp",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "cdp-batch-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       },

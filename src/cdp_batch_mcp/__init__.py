@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from cdp_batch_mcp.batch import SUPPORTED_OPS, BatchExecutor, BatchResult
 from cdp_batch_mcp.cdp import CDPError, CDPSession, CDPTarget

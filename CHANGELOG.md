@@ -5,6 +5,12 @@ All notable changes to `cdp-batch-mcp` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-17
+
+### Added
+- Official MCP Registry (`registry.modelcontextprotocol.io`) PyPI ownership verification marker (`mcp-name: io.github.Kamer96/cdp-batch-mcp`) in `README.md` and `title` metadata in `server.json`.
+- Automated Sigstore-verified `mcp-publisher` GitHub Actions OIDC release job (`publish-mcp-registry`) chained after PyPI publishing in `.github/workflows/publish.yml`.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

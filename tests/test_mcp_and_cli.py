@@ -214,10 +214,12 @@ def test_cli_version_setup_safety_check_and_benchmark(
     capsys: pytest.CaptureFixture[str],
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    from cdp_batch_mcp import __version__
+
     assert cli_main(["version"]) == 0
     ver_out = capsys.readouterr().out
     assert "cdp-batch-mcp" in ver_out
-    assert "0.1.0" in ver_out
+    assert __version__ in ver_out
 
     monkeypatch.setenv("CDP_BATCH_HOST", "127.0.0.1")
     monkeypatch.setenv("CDP_BATCH_PORT", "9333")

@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.Kamer96/cdp-batch-mcp -->
+
 # cdp-batch-mcp
 
 [![CI](https://github.com/Kamer96/cdp-batch-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Kamer96/cdp-batch-mcp/actions/workflows/ci.yml)
