@@ -4,6 +4,7 @@
 
 [![CI](https://github.com/Kamer96/cdp-batch-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Kamer96/cdp-batch-mcp/actions/workflows/ci.yml)
 [![PyPI version](https://img.shields.io/pypi/v/cdp-batch-mcp.svg)](https://pypi.org/project/cdp-batch-mcp/)
+[![Glama MCP Score](https://glama.ai/mcp/servers/Kamer96/cdp-batch-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Kamer96/cdp-batch-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4bdfc0.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](pyproject.toml)
 [![Runtime Dependencies: 0](https://img.shields.io/badge/Runtime%20Dependencies-0-4bdfc0.svg)](pyproject.toml)
@@ -105,6 +106,12 @@ Or run an offline safety check from the CLI:
 ```bash
 cdp-batch-mcp safety-check "https://checkout.stripe.com/c/pay/cs_test"
 ```
+
+### 4. Inspect on Glama & Official MCP Registry
+
+`cdp-batch-mcp` is listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=cdp-batch-mcp) (`io.github.Kamer96/cdp-batch-mcp`) and on [Glama MCP Servers](https://glama.ai/mcp/servers/Kamer96/cdp-batch-mcp), where you can:
+- browse the server's 7 tools and review its quality score,
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ---
 
