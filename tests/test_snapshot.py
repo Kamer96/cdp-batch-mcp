@@ -72,6 +72,7 @@ def test_delta_snapshot_tracks_added_changed_removed_per_tab() -> None:
     assert base.revision == 1
     assert base.total_elements == 4
     assert len(base.to_dict()["elements"]) == 4
+    assert "summary" not in base.to_dict()
 
     # Identical state produces an empty delta
     unchanged = tracker.record(
@@ -83,6 +84,7 @@ def test_delta_snapshot_tracks_added_changed_removed_per_tab() -> None:
     assert unchanged.changed == ()
     assert unchanged.removed == ()
     assert "elements" not in unchanged.to_dict()
+    assert unchanged.to_dict()["summary"] == {"added": 0, "changed": 0, "removed": 0}
 
     # Mutate #email, remove #hidden-link, add #toast-close
     updated = [
@@ -115,6 +117,7 @@ def test_delta_snapshot_tracks_added_changed_removed_per_tab() -> None:
         "tab-a", "https://app.example/form", "Form Updated", updated, only_changed=True
     )
     assert diff.is_delta is True
+    assert diff.to_dict()["summary"] == {"added": 1, "changed": 1, "removed": 1}
     assert diff.title_changed is True
     assert diff.url_changed is False
     assert [n["key"] for n in diff.added] == ["#toast-close"]

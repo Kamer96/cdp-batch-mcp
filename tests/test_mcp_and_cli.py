@@ -121,7 +121,14 @@ def test_mcp_protocol_lifecycle_and_all_7_tools(tmp_path: Path) -> None:
                 )
                 assert batch_res["isError"] is False
                 assert batch_res["data"]["extracted"]["out"].startswith("Margaret Hamilton")
-                assert batch_res["data"]["delta_snapshot"]["is_delta"] is True
+                delta = batch_res["data"]["delta_snapshot"]
+                assert delta["is_delta"] is True
+                assert delta["changed"]
+                assert delta["summary"] == {
+                    "added": len(delta["added"]),
+                    "changed": len(delta["changed"]),
+                    "removed": len(delta["removed"]),
+                }
 
                 # 6. cdp_macro (save -> list -> render -> run -> delete)
                 save_res = await call_tool(
