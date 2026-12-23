@@ -20,7 +20,9 @@ from typing import Any
 from cdp_batch_mcp import __version__
 from cdp_batch_mcp.benchmark import run_benchmark, write_benchmark_svg
 from cdp_batch_mcp.mcp_server import run_stdio_server
+from cdp_batch_mcp.privacy_config import load_privacy_shield_config
 from cdp_batch_mcp.safety import SafetyPolicy
+
 
 
 def _default_host() -> str:
@@ -174,6 +176,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--port", type=int, default=_default_port(), help="CDP port (default: 9222)"
     )
     p_serve.add_argument("--state-dir", default=None, help="Directory for persisted JSON macros")
+    p_serve.add_argument("--privacy-config", default=None, help="PrivacyShield JSON config file")
     p_serve.add_argument(
         "--allow-submit",
         action="store_true",
@@ -219,6 +222,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_safety.add_argument("--element-type", default="", help="Optional HTML input/button type")
     p_safety.add_argument("--allow-submit", action="store_true", help="Approve submit actions")
     p_safety.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_safety.add_argument("--privacy-config", default=None, help="PrivacyShield JSON config file")
 
     # version
     sub.add_parser("version", help="Print cdp-batch-mcp version.")
@@ -243,6 +247,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             cdp_port=args.port,
             state_dir=args.state_dir,
             default_allow_submit=bool(args.allow_submit),
+            policy=(
+                SafetyPolicy(privacy_shield=load_privacy_shield_config(args.privacy_config))
+                if args.privacy_config
+                else None
+            ),
         )
 
     if args.command == "benchmark":
@@ -273,7 +282,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     if args.command == "safety-check":
-        policy = SafetyPolicy()
+        try:
+            shield = load_privacy_shield_config(args.privacy_config) if args.privacy_config else None
+        except ValueError as exc:
+            sys.stderr.write(f"error: {exc}\n")
+            return 2
+        policy = SafetyPolicy(privacy_shield=shield)
         page_decision = policy.check_page(url=args.url, title=args.title, text=args.text)
         action_decision = None
         if args.op:
