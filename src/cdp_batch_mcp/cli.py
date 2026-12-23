@@ -20,8 +20,8 @@ from typing import Any
 from cdp_batch_mcp import __version__
 from cdp_batch_mcp.benchmark import run_benchmark, write_benchmark_svg
 from cdp_batch_mcp.mcp_server import run_stdio_server
-from cdp_batch_mcp.safety import SafetyPolicy
 from cdp_batch_mcp.privacy_config import load_privacy_shield_config
+from cdp_batch_mcp.safety import SafetyPolicy
 
 
 
